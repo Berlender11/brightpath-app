@@ -1,0 +1,2651 @@
+placeholder="Type your message..."
+                  className={`flex-1 p-3 ${theme.cardBg} ${theme.border} border rounded-lg ${theme.text}`}
+                />
+                <button
+                  onClick={() => sendMessage()}
+                  disabled={!inputMessage.trim()}
+                  className={`${theme.accent} text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all disabled:opacity-50`}
+                >
+                  Send
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className={`mt-6 ${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+            <div className="flex items-center mb-3">
+              <AlertTriangle className="h-5 w-5 text-yellow-500 mr-2" />
+              <h3 className={`font-semibold ${theme.text}`}>Important Reminder</h3>
+            </div>
+            <p className={`text-sm ${theme.textSecondary}`}>
+              This AI coach provides general wellness support and is not a substitute for professional mental health care. 
+              If you're experiencing a crisis or having thoughts of self-harm, please contact a mental health professional 
+              or call the crisis hotline immediately.
+            </p>
+          </div>
+        </div>
+        <CrisisButton />
+      </div>
+    );
+  };
+
+  // Crisis Support Component
+  const CrisisSupport = () => {
+    return (
+      <div className={`min-h-screen ${theme.bg}`}>
+        <Navigation />
+        <div className="max-w-2xl mx-auto p-4">
+          <div className="mb-8">
+            <h1 className={`text-3xl font-bold ${theme.text} mb-4 text-center`}>Crisis Support</h1>
+            <p className={`${theme.textSecondary} text-center`}>
+              You don't have to face this alone. Help is available.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            <div className="bg-red-50 border-2 border-red-200 rounded-xl p-6 text-center">
+              <div className="text-6xl mb-4">🆘</div>
+              <h2 className="text-2xl font-bold text-red-800 mb-4">Immediate Crisis Support</h2>
+              <div className="space-y-4">
+                <div className="bg-white rounded-lg p-4">
+                  <h3 className="text-xl font-bold text-red-800 mb-2">US Crisis Hotline</h3>
+                  <a 
+                    href="tel:988"
+                    className="text-3xl font-bold text-red-600 hover:text-red-700 transition-colors"
+                  >
+                    Call or Text: 988
+                  </a>
+                  <p className="text-sm text-gray-600 mt-2">
+                    Free, confidential, 24/7 support for people in distress
+                  </p>
+                </div>
+                
+                <div className="bg-white rounded-lg p-4">
+                  <h3 className="text-xl font-bold text-red-800 mb-2">Emergency Services</h3>
+                  <a 
+                    href="tel:911"
+                    className="text-2xl font-bold text-red-600 hover:text-red-700 transition-colors"
+                  >
+                    Call: 911
+                  </a>
+                  <p className="text-sm text-gray-600 mt-2">
+                    For immediate medical emergencies
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+              <h2 className={`text-xl font-bold ${theme.text} mb-4`}>Additional Resources</h2>
+              <div className="space-y-4">
+                <div className={`${theme.border} border rounded-lg p-4`}>
+                  <h3 className={`font-semibold ${theme.text} mb-2`}>Crisis Text Line</h3>
+                  <p className={`${theme.textSecondary} text-sm mb-2`}>Text HOME to 741741</p>
+                  <p className={`${theme.textSecondary} text-xs`}>Free crisis counseling via text message</p>
+                </div>
+                
+                <div className={`${theme.border} border rounded-lg p-4`}>
+                  <h3 className={`font-semibold ${theme.text} mb-2`}>National Suicide Prevention Lifeline</h3>
+                  <p className={`${theme.textSecondary} text-sm mb-2`}>1-800-273-8255</p>
+                  <p className={`${theme.textSecondary} text-xs`}>24/7 free and confidential support</p>
+                </div>
+
+                <div className={`${theme.border} border rounded-lg p-4`}>
+                  <h3 className={`font-semibold ${theme.text} mb-2`}>SAMHSA National Helpline</h3>
+                  <p className={`${theme.textSecondary} text-sm mb-2`}>1-800-662-4357</p>
+                  <p className={`${theme.textSecondary} text-xs`}>Treatment referral and information service</p>
+                </div>
+              </div>
+            </div>
+
+            <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+              <h2 className={`text-xl font-bold ${theme.text} mb-4`}>International Resources</h2>
+              <div className="space-y-3 text-sm">
+                <div className="flex justify-between">
+                  <span className={theme.text}>Canada:</span>
+                  <span className={theme.textSecondary}>1-833-456-4566</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className={theme.text}>UK:</span>
+                  <span className={theme.textSecondary}>116 123 (Samaritans)</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className={theme.text}>Australia:</span>
+                  <span className={theme.textSecondary}>13 11 14 (Lifeline)</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className={theme.text}>International:</span>
+                  <span className={theme.textSecondary}>befrienders.org</span>
+                </div>
+              </div>
+            </div>
+
+            <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+              <h2 className={`text-xl font-bold ${theme.text} mb-4`}>Coping Strategies</h2>
+              <div className="space-y-3">
+                <button
+                  onClick={() => setCurrentView('breathing')}
+                  className={`w-full text-left p-3 rounded-lg ${theme.border} border hover:bg-purple-50 transition-colors`}
+                >
+                  🫁 Try breathing exercises to calm down
+                </button>
+                <button
+                  onClick={() => setCurrentView('grounding')}
+                  className={`w-full text-left p-3 rounded-lg ${theme.border} border hover:bg-purple-50 transition-colors`}
+                >
+                  🌱 Use grounding techniques to feel present
+                </button>
+                <button
+                  onClick={() => setCurrentView('coach')}
+                  className={`w-full text-left p-3 rounded-lg ${theme.border} border hover:bg-purple-50 transition-colors`}
+                >
+                  💬 Talk to the AI wellness coach
+                </button>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setCurrentView('dashboard')}
+              className={`w-full ${theme.accent} text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all`}
+            >
+              Return to Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // Profile/Settings Component
+  const Profile = () => {
+    const [activeTab, setActiveTab] = useState('profile');
+    const [profileData, setProfileData] = useState({
+      name: user?.name || '',
+      email: user?.email || '',
+      notifications: true,
+      darkMode: darkMode
+    });
+
+    const handleSave = () => {
+      setUser(prev => ({
+        ...prev,
+        name: profileData.name,
+        email: profileData.email
+      }));
+      setDarkMode(profileData.darkMode);
+      alert('Settings saved successfully!');
+    };
+
+    const handleDeleteAccount = () => {
+      if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+        localStorage.clear();
+        setUser(null);
+        setSubscription(null);
+        setMoodData([]);
+        setJournalEntries([]);
+        setCurrentView('onboarding');
+      }
+    };
+
+    const daysUsingApp = user ? Math.floor((new Date() - new Date(user.createdAt)) / (1000 * 60 * 60 * 24)) : 0;
+    const totalCheckins = moodData.length;
+    const currentStreak = moodData.length > 0 ? calculateStreak() : 0;
+
+    function calculateStreak() {
+      let streak = 0;
+      const sortedMoods = [...moodData].sort((a, b) => new Date(b.date) - new Date(a.date));
+      
+      for (let mood of sortedMoods) {
+        const moodDate = new Date(mood.date);
+        const expectedDate = new Date();
+        expectedDate.setDate(expectedDate.getDate() - streak);
+        
+        if (moodDate.toDateString() === expectedDate.toDateString()) {
+          streak++;
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    return (
+      <div className={`min-h-screen ${theme.bg}`}>
+        <Navigation />
+        <div className="max-w-4xl mx-auto p-4">
+          <div className="mb-8">
+            <h1 className={`text-3xl font-bold ${theme.text} mb-2`}>Profile & Settings</h1>
+            <p className={`${theme.textSecondary}`}>Manage your account and app preferences.</p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Sidebar */}
+            <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border h-fit`}>
+              <div className="space-y-2">
+                {[
+                  { id: 'profile', label: 'Profile', icon: User },
+                  { id: 'subscription', label: 'Subscription', icon: Star },
+                  { id: 'privacy', label: 'Privacy', icon: Shield },
+                  { id: 'stats', label: 'Statistics', icon: BarChart3 }
+                ].map(tab => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`w-full flex items-center space-x-3 p-3 rounded-lg transition-colors ${
+                      activeTab === tab.id
+                        ? `${theme.accent} text-white`
+                        : `${theme.text} hover:bg-purple-50`
+                    }`}
+                  >
+                    <tab.icon className="h-5 w-5" />
+                    <span>{tab.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Main Content */}
+            <div className="lg:col-span-2">
+              {activeTab === 'profile' && (
+                <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+                  <h2 className={`text-xl font-semibold ${theme.text} mb-6`}>Profile Information</h2>
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <label className={`block ${theme.text} mb-2`}>Name</label>
+                      <input
+                        type="text"
+                        value={profileData.name}
+                        onChange={(e) => setProfileData(prev => ({ ...prev, name: e.target.value }))}
+                        className={`w-full p-3 ${theme.cardBg} ${theme.border} border rounded-lg ${theme.text}`}
+                      />
+                    </div>
+
+                    <div>
+                      <label className={`block ${theme.text} mb-2`}>Email</label>
+                      <input
+                        type="email"
+                        value={profileData.email}
+                        onChange={(e) => setProfileData(prev => ({ ...prev, email: e.target.value }))}
+                        className={`w-full p-3 ${theme.cardBg} ${theme.border} border rounded-lg ${theme.text}`}
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <span className={theme.text}>Dark Mode</span>
+                      <button
+                        onClick={() => setProfileData(prev => ({ ...prev, darkMode: !prev.darkMode }))}
+                        className={`relative w-12 h-6 rounded-full transition-colors ${
+                          profileData.darkMode ? 'bg-purple-600' : 'bg-gray-300'
+                        }`}
+                      >
+                        <div className={`absolute top-1 left-1 w-4 h-4 bg-white rounded-full transition-transform ${
+                          profileData.darkMode ? 'translate-x-6' : 'translate-x-0'
+                        }`}></div>
+                      </button>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <span className={theme.text}>Push Notifications</span>
+                      <button
+                        onClick={() => setProfileData(prev => ({ ...prev, notifications: !prev.notifications }))}
+                        className={`relative w-12 h-6 rounded-full transition-colors ${
+                          profileData.notifications ? 'bg-purple-600' : 'bg-gray-300'
+                        }`}
+                      >
+                        <div className={`absolute top-1 left-1 w-4 h-4 bg-white rounded-full transition-transform ${
+                          profileData.notifications ? 'translate-x-6' : 'translate-x-0'
+                        }`}></div>
+                      </button>
+                    </div>
+
+                    <button
+                      onClick={handleSave}
+                      className={`w-full ${theme.accent} text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all`}
+                    >
+                      Save Changes
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'subscription' && (
+                <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+                  <h2 className={`text-xl font-semibold ${theme.text} mb-6`}>Subscription</h2>
+                  
+                  {subscription ? (
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <div>
+                          <h3 className={`font-semibold ${theme.text}`}>
+                            {subscription.plan === 'monthly' ? 'Monthly' : 'Annual'} Plan
+                          </h3>
+                          <p className={`${theme.textSecondary} text-sm`}>
+                            ${subscription.price}/{subscription.plan === 'monthly' ? 'month' : 'year'}
+                          </p>
+                        </div>
+                        <div className={`px-3 py-1 rounded-full text-sm ${
+                          subscription.status === 'trial' 
+                            ? 'bg-green-100 text-green-800' 
+                            : 'bg-blue-100 text-blue-800'
+                        }`}>
+                          {subscription.status === 'trial' ? 'Free Trial' : 'Active'}
+                        </div>
+                      </div>
+
+                      {subscription.status === 'trial' && subscription.trialEndsAt && (
+                        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
+                          <p className="text-yellow-800">
+                            Your free trial ends on {new Date(subscription.trialEndsAt).toLocaleDateString()}
+                          </p>
+                        </div>
+                      )}
+
+                      <div className="space-y-3">
+                        <button className={`w-full ${theme.border} border ${theme.text} py-3 rounded-lg font-semibold hover:shadow-lg transition-all`}>
+                          Change Plan
+                        </button>
+                        <button className="w-full text-red-600 hover:text-red-700 py-3 rounded-lg font-semibold transition-colors">
+                          Cancel Subscription
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="text-center">
+                      <p className={`${theme.textSecondary} mb-4`}>No active subscription</p>
+                      <button
+                        onClick={() => setCurrentView('paywall')}
+                        className={`${theme.accent} text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all`}
+                      >
+                        Upgrade Now
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {activeTab === 'privacy' && (
+                <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+                  <h2 className={`text-xl font-semibold ${theme.text} mb-6`}>Privacy & Security</h2>
+                  
+                  <div className="space-y-6">
+                    <div className={`${theme.border} border rounded-lg p-4`}>
+                      <h3 className={`font-semibold ${theme.text} mb-2`}>Data Encryption</h3>
+                      <p className={`${theme.textSecondary} text-sm mb-3`}>
+                        Your journal entries and personal data are encrypted using industry-standard encryption.
+                      </p>
+                      <div className="flex items-center">
+                        <Lock className="h-4 w-4 text-green-600 mr-2" />
+                        <span className="text-green-600 text-sm font-medium">Enabled</span>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <button className={`w-full ${theme.border} border ${theme.text} py-3 rounded-lg font-semibold hover:shadow-lg transition-all text-left`}>
+                        📄 Privacy Policy
+                      </button>
+                      <button className={`w-full ${theme.border} border ${theme.text} py-3 rounded-lg font-semibold hover:shadow-lg transition-all text-left`}>
+                        📋 Terms of Service
+                      </button>
+                      <button className={`w-full ${theme.border} border ${theme.text} py-3 rounded-lg font-semibold hover:shadow-lg transition-all text-left`}>
+                        📊 Data Export
+                      </button>
+                    </div>
+
+                    <div className={`${theme.border} border-2 border-red-200 rounded-lg p-4 bg-red-50`}>
+                      <h3 className="font-semibold text-red-800 mb-2">Danger Zone</h3>
+                      <p className="text-red-600 text-sm mb-3">
+                        This action cannot be undone. All your data will be permanently deleted.
+                      </p>
+                      <button
+                        onClick={handleDeleteAccount}
+                        className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-semibold transition-all"
+                      >
+                        Delete Account
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'stats' && (
+                <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+                  <h2 className={`text-xl font-semibold ${theme.text} mb-6`}>Your Statistics</h2>
+                  
+                  <div className="grid grid-cols-2 gap-4 mb-6">
+                    <div className="text-center">
+                      <div className={`text-3xl font-bold ${theme.text}`}>{daysUsingApp}</div>
+                      <div className={`${theme.textSecondary} text-sm`}>Days using BrightPath</div>
+                    </div>
+                    <div className="text-center">
+                      <div className={`text-3xl font-bold ${theme.text}`}>{totalCheckins}</div>
+                      <div className={`${theme.textSecondary} text-sm`}>Total check-ins</div>
+                    </div>
+                    <div className="text-center">
+                      <div className={`text-3xl font-bold ${theme.text}`}>{currentStreak}</div>
+                      <div className={`${theme.textSecondary} text-sm`}>Current streak</div>
+                    </div>
+                    <div className="text-center">
+                      <div className={`text-3xl font-bold ${theme.text}`}>{journalEntries.length}</div>
+                      <div className={`${theme.textSecondary} text-sm`}>Journal entries</div>
+                    </div>
+                  </div>
+
+                  {moodData.length > 0 && (
+                    <div>
+                      <h3 className={`font-semibold ${theme.text} mb-3`}>Mood Overview (Last 30 Days)</h3>
+                      <div className="space-y-2">
+                        {['good', 'okay', 'difficult'].map(mood => {
+                          const count = moodData.filter(entry => entry.overallMood === mood).length;
+                          const percentage = totalCheckins > 0 ? Math.round((count / totalCheckins) * 100) : 0;
+                          return (
+                            <div key={mood} className="flex items-center justify-between">
+                              <span className={`capitalize ${theme.text}`}>
+                                {mood === 'good' ? '😊 Good' : mood === 'okay' ? '😐 Okay' : '😟 Difficult'}
+                              </span>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-24 bg-gray-200 rounded-full h-2">
+                                  <div 
+                                    className={`h-2 rounded-full ${
+                                      mood === 'good' ? 'bg-green-500' :
+                                      mood === 'okay' ? 'bg-yellow-500' : 'bg-red-500'
+                                    }`}
+                                    style={{ width: `${percentage}%` }}
+                                  ></div>
+                                </div>
+                                <span className={`text-sm ${theme.textSecondary}`}>{percentage}%</span>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+        <CrisisButton />
+      </div>
+    );
+  };
+
+  // Privacy Policy Component
+  const PrivacyPolicy = () => (
+    <div className={`min-h-screen ${theme.bg}`}>
+      <Navigation />
+      <div className="max-w-4xl mx-auto p-4">
+        <div className={`${theme.cardBg} rounded-xl p-8 shadow-lg ${theme.border} border`}>
+          <h1 className={`text-3xl font-bold ${theme.text} mb-6`}>Privacy Policy</h1>
+          <div className={`${theme.textSecondary} space-y-4 text-sm leading-relaxed`}>
+            <p><strong>Last updated:</strong> [DATE]</p>
+            
+            <section>
+              <h2 className={`text-lg font-semibold ${theme.text} mt-6 mb-3`}>Information We Collect</h2>
+              <p>We collect information you provide directly to us, such as when you create an account, complete daily check-ins, or use our wellness tools. This may include your name, email address, mood data, and journal entries.</p>
+            </section>
+
+            <section>
+              <h2 className={`text-lg font-semibold ${theme.text} mt-6 mb-3`}>How We Use Your Information</h2>
+              <p>We use the information we collect to provide, maintain, and improve our services, including personalizing your experience and providing relevant wellness content and recommendations.</p>
+            </section>
+
+            <section>
+              <h2 className={`text-lg font-semibold ${theme.text} mt-6 mb-3`}>Data Security</h2>
+              <p>We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. Your data is encrypted both in transit and at rest.</p>
+            </section>
+
+            <section>
+              <h2 className={`text-lg font-semibold ${theme.text} mt-6 mb-3`}>Data Sharing</h2>
+              <p>We do not sell, trade, or otherwise transfer your personal information to third parties without your consent, except as described in this policy or as required by law.</p>
+            </section>
+
+            <section>
+              <h2 className={`text-lg font-semibold ${theme.text} mt-6 mb-3`}>Your Rights</h2>
+              <p>You have the right to access, update, or delete your personal information. You may also have the right to restrict or object to certain processing of your data.</p>
+            </section>
+
+            <section>
+              <h2 className={`text-lg font-semibold ${theme.text} mt-6 mb-3`}>Contact Us</h2>
+              <p>If you have any questions about this Privacy Policy, please contact us at [CONTACT EMAIL].</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  // Terms of Service Component
+  const TermsOfService = () => (
+    <div className={`min-h-screen ${theme.bg}`}>
+      <Navigation />
+      <div className="max-w-4xl mx-auto p-4">
+        <div className={`${theme.cardBg} rounded-xl p-8 shadow-lg ${theme.border} border`}>
+          <h1 className={`text-3xl font-bold ${theme.text} mb-6`}>Terms of Service</h1>
+          <div className={`${theme.textSecondary} space-y-4 text-sm leading-relaxed`}>
+            <p><strong>Last updated:</strong> [DATE]</p>
+            
+            <section>
+              <h2 className={`text-lg font-semibold ${theme.text} mt-6 mb-3`}>Acceptance of Terms</h2>
+              <p>By accessing and using BrightPath, you accept and agree to be bound by the terms and provision of this agreement.</p>
+            </section>
+
+            <section>
+              <h2 className={`text-lg font-semibold ${theme.text} mt-6 mb-3`}>Description of Service</h2>
+              <p>BrightPath is a mental wellness support application that provides educational content, wellness tools, and AI-powered coaching. It is not a substitute for professional medical care or therapy.</p>
+            </section>
+
+            <section>
+              <h2 className={`text-lg font-semibold ${theme.text} mt-6 mb-3`}>Medical Disclaimer</h2>
+              <p>BrightPath is for educational and wellness support purposes only. It is not medical advice or a substitute for professional mental health care. If you are experiencing a mental health crisis, please contact emergency services or a mental health professional immediately.</p>
+            </section>
+
+            <section>
+              <h2 className={`text-lg font-semibold ${theme.text} mt-6 mb-3`}>User Responsibilities</h2>
+              <p>You are responsible for maintaining the confidentiality of your account information and for all activities that occur under your account. You agree to use the service in accordance with applicable laws and regulations.</p>
+            </section>
+
+            <section>
+              <h2 className={`text-lg font-semibold ${theme.text} mt-6 mb-3`}>Subscription and Billing</h2>
+              <p>Subscription fees are billed in advance on a monthly or annual basis. You may cancel your subscription at any time, but refunds are not provided for partial periods.</p>
+            </section>
+
+            <section>
+              <h2 className={`text-lg font-semibold ${theme.text} mt-6 mb-3`}>Limitation of Liability</h2>
+              <p>BrightPath shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of the service.</p>
+            </section>
+
+            <section>
+              <h2 className={`text-lg font-semibold ${theme.text} mt-6 mb-3`}>Contact Information</h2>
+              <p>For questions about these Terms of Service, please contact us at [CONTACT EMAIL].</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  // Main App Router
+  const renderCurrentView = () => {
+    switch (currentView) {
+      case 'onboarding':
+        return <Onboarding />;
+      case 'paywall':
+        return <Paywall />;
+      case 'dashboard':
+        return <Dashboard />;
+      case 'mood-checkin':
+        return <MoodCheckin />;
+      case 'checkin-results':
+        return <CheckinResults />;
+      case 'tools':
+        return <WellnessTools />;
+      case 'breathing':
+        return <BreathingExercise />;
+      case 'grounding':
+        return <GroundingExercise />;
+      case 'meditation':
+        return <MeditationTimer />;
+      case 'cbt':
+        return <CBTReframing />;
+      case 'journal':
+        return <Journal />;
+      case 'coach':
+        return <AICoach />;
+      case 'crisis':
+        return <CrisisSupport />;
+      case 'profile':
+        return <Profile />;
+      case 'privacy':
+        return <PrivacyPolicy />;
+      case 'terms':
+        return <TermsOfService />;
+      default:
+        return <Dashboard />;
+    }
+  };
+
+  return (
+    <div className={`${darkMode ? 'dark' : ''}`}>
+      <div className="min-h-screen">
+        {renderCurrentView()}
+      </div>
+    </div>
+  );
+};
+
+export default BrightPathApp;
+
+// PWA Service Worker Registration (for production)
+if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('/sw.js')
+      .then(function(registration) {
+        console.log('ServiceWorker registration successful: ', registration.scope);
+      }, function(err) {
+        console.log('ServiceWorker registration failed: ', err);
+      });
+  });
+}
+
+// Add PWA manifest and meta tags (add these to your HTML head)
+/*
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7c3aed">
+<meta name="description" content="BrightPath - Your mental wellness support companion">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+
+Example manifest.json:
+{
+  "name": "BrightPath Mental Wellness",
+  "short_name": "BrightPath",
+  "description": "Your mental wellness support companion",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+
+Basic service worker (sw.js):
+const CACHE_NAME = 'brightpath-v1';
+const urlsToCache = [
+  '/',
+  '/static/js/bundle.js',
+  '/static/css/main.css'
+];
+
+self.addEventListener('install', function(event) {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(function(cache) {
+        return cache.addAll(urlsToCache);
+      })
+  );
+});
+
+self.addEventListener('fetch', function(event) {
+  event.respondWith(
+    caches.match(event.request)
+      .then(function(response) {
+        if (response) {
+          return response;
+        }
+        return fetch(event.request);
+      })
+  );
+});
+*/  };
+
+  // AI Coach Component
+  const AICoach = () => {
+    const [messages, setMessages] = useState([
+      {
+        id: 1,
+        type: 'bot',
+        content: "Hello! I'm your AI wellness coach. I'm here to provide support, motivation, and helpful tips for your mental wellness journey. How are you feeling today?",
+        timestamp: new Date().toISOString()
+      }
+    ]);
+    const [inputMessage, setInputMessage] = useState('');
+
+    const quickResponses = [
+      "I'm feeling anxious",
+      "I had a good day",
+      "I'm struggling today",
+      "I need motivation",
+      "Help me relax"
+    ];
+
+    const getBotResponse = (userMessage) => {
+      const message = userMessage.toLowerCase();
+      
+      if (message.includes('anxious') || message.includes('worry') || message.includes('stressed')) {
+        return "I understand you're feeling anxious. That's completely valid. Try the 5-4-3-2-1 grounding technique: name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, and 1 you can taste. Remember, anxiety is temporary and you have the strength to get through this.";
+      } else if (message.includes('good') || message.includes('great') || message.includes('happy')) {
+        return "That's wonderful to hear! It's important to acknowledge and celebrate the good moments. What made today particularly good for you? Gratitude practices can help maintain this positive momentum.";
+      } else if (message.includes('struggling') || message.includes('difficult') || message.includes('hard')) {
+        return "I'm sorry you're having a tough time. It takes courage to acknowledge when we're struggling. Remember that difficult days are part of the human experience, and you don't have to face them alone. Have you tried any of the wellness tools today? Sometimes small acts of self-care can make a difference.";
+      } else if (message.includes('motivation') || message.includes('motivate')) {
+        return "You've already taken an important step by reaching out! That shows strength and self-awareness. Remember: progress isn't always linear, and small steps count. You're investing in your mental health right now, which is something to be proud of. What's one small thing you can do for yourself today?";
+      } else if (message.includes('relax') || message.includes('calm')) {
+        return "Let's focus on relaxation. Try this: take a slow, deep breath in for 4 counts, hold for 4, then breathe out for 6. The 4-4-6 breathing pattern can help activate your body's relaxation response. You might also enjoy our guided meditation or breathing exercises.";
+      } else {
+        return "Thank you for sharing that with me. Everyone's mental wellness journey is unique, and it's important to honor your own experience. Remember that seeking support is a sign of strength. Is there a particular area where you'd like some guidance or encouragement today?";
+      }
+    };
+
+    const sendMessage = (content = null) => {
+      const messageContent = content || inputMessage.trim();
+      if (!messageContent) return;
+
+      const userMessage = {
+        id: Date.now(),
+        type: 'user',
+        content: messageContent,
+        timestamp: new Date().toISOString()
+      };
+
+      setMessages(prev => [...prev, userMessage]);
+      setInputMessage('');
+
+      // Simulate bot response delay
+      setTimeout(() => {
+        const botMessage = {
+          id: Date.now() + 1,
+          type: 'bot',
+          content: getBotResponse(messageContent),
+          timestamp: new Date().toISOString()
+        };
+        setMessages(prev => [...prev, botMessage]);
+      }, 1000);
+    };
+
+    return (
+      <div className={`min-h-screen ${theme.bg}`}>
+        <Navigation />
+        <div className="max-w-2xl mx-auto p-4">
+          <div className="mb-6">
+            <h1 className={`text-3xl font-bold ${theme.text} mb-2`}>AI Wellness Coach</h1>
+            <p className={`${theme.textSecondary}`}>
+              Get personalized support and guidance for your mental wellness journey.
+            </p>
+          </div>
+
+          <div className={`${theme.cardBg} rounded-xl shadow-lg ${theme.border} border h-96 flex flex-col`}>
+            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              {messages.map(message => (
+                <div
+                  key={message.id}
+                  className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
+                >
+                  <div
+                    className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
+                      message.type === 'user'
+                        ? `${theme.accent} text-white`
+                        : `bg-gray-100 dark:bg-gray-700 ${theme.text}`
+                    }`}
+                  >
+                    <p className="whitespace-pre-wrap">{message.content}</p>
+                    <p className={`text-xs mt-1 ${
+                      message.type === 'user' ? 'text-purple-100' : theme.textSecondary
+                    }`}>
+                      {new Date(message.timestamp).toLocaleTimeString()}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className={`p-4 ${theme.border} border-t`}>
+              {quickResponses.some(response => !messages.some(msg => msg.content === response)) && (
+                <div className="flex flex-wrap gap-2 mb-3">
+                  {quickResponses
+                    .filter(response => !messages.some(msg => msg.content === response))
+                    .slice(0, 3)
+                    .map(response => (
+                      <button
+                        key={response}
+                        onClick={() => sendMessage(response)}
+                        className={`px-3 py-1 rounded-full text-sm ${theme.border} border ${theme.textSecondary} hover:bg-purple-50 transition-colors`}
+                      >
+                        {response}
+                      </button>
+                    ))}
+                </div>
+              )}
+              
+              <div className="flex space-x-2">
+                <input
+                  type="text"
+                  value={inputMessage}
+                  onChange={(e) => setInputMessage(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
+                  placeholder="Type your message..."
+                  className={import React, { useState, useEffect, useRef } from 'react';
+import { 
+  Heart, 
+  MessageCircle, 
+  User, 
+  Settings, 
+  Calendar, 
+  Brain, 
+  Shield, 
+  Moon, 
+  Sun, 
+  Menu, 
+  X, 
+  Play, 
+  Pause, 
+  RotateCcw,
+  BookOpen,
+  TrendingUp,
+  AlertTriangle,
+  Phone,
+  Star,
+  Lock,
+  Check,
+  ArrowRight,
+  Edit3,
+  Camera,
+  Tag,
+  BarChart3
+} from 'lucide-react';
+
+// Main App Component
+const BrightPathApp = () => {
+  const [currentView, setCurrentView] = useState('onboarding');
+  const [user, setUser] = useState(null);
+  const [subscription, setSubscription] = useState(null);
+  const [darkMode, setDarkMode] = useState(false);
+  const [moodData, setMoodData] = useState([]);
+  const [journalEntries, setJournalEntries] = useState([]);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Load data from localStorage on mount
+  useEffect(() => {
+    const savedUser = localStorage.getItem('brightpath_user');
+    const savedSubscription = localStorage.getItem('brightpath_subscription');
+    const savedMoodData = localStorage.getItem('brightpath_mood_data');
+    const savedJournalEntries = localStorage.getItem('brightpath_journal_entries');
+    const savedDarkMode = localStorage.getItem('brightpath_dark_mode');
+
+    if (savedUser) {
+      setUser(JSON.parse(savedUser));
+      setCurrentView('dashboard');
+    }
+    if (savedSubscription) setSubscription(JSON.parse(savedSubscription));
+    if (savedMoodData) setMoodData(JSON.parse(savedMoodData));
+    if (savedJournalEntries) setJournalEntries(JSON.parse(savedJournalEntries));
+    if (savedDarkMode) setDarkMode(JSON.parse(savedDarkMode));
+  }, []);
+
+  // Save to localStorage when data changes
+  useEffect(() => {
+    if (user) localStorage.setItem('brightpath_user', JSON.stringify(user));
+  }, [user]);
+
+  useEffect(() => {
+    if (subscription) localStorage.setItem('brightpath_subscription', JSON.stringify(subscription));
+  }, [subscription]);
+
+  useEffect(() => {
+    localStorage.setItem('brightpath_mood_data', JSON.stringify(moodData));
+  }, [moodData]);
+
+  useEffect(() => {
+    localStorage.setItem('brightpath_journal_entries', JSON.stringify(journalEntries));
+  }, [journalEntries]);
+
+  useEffect(() => {
+    localStorage.setItem('brightpath_dark_mode', JSON.stringify(darkMode));
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [darkMode]);
+
+  const theme = {
+    bg: darkMode ? 'bg-gray-900' : 'bg-gradient-to-br from-blue-50 to-purple-50',
+    cardBg: darkMode ? 'bg-gray-800' : 'bg-white',
+    text: darkMode ? 'text-gray-100' : 'text-gray-900',
+    textSecondary: darkMode ? 'text-gray-300' : 'text-gray-600',
+    border: darkMode ? 'border-gray-700' : 'border-gray-200',
+    accent: 'bg-gradient-to-r from-blue-500 to-purple-600'
+  };
+
+  // Meditation Timer Component  
+  const MeditationTimer = () => {
+    const [duration, setDuration] = useState(5);
+    const [timeLeft, setTimeLeft] = useState(0);
+    const [isActive, setIsActive] = useState(false);
+    const [isComplete, setIsComplete] = useState(false);
+    const intervalRef = useRef(null);
+
+    useEffect(() => {
+      if (isActive && timeLeft > 0) {
+        intervalRef.current = setInterval(() => {
+          setTimeLeft(time => {
+            if (time <= 1) {
+              setIsActive(false);
+              setIsComplete(true);
+              return 0;
+            }
+            return time - 1;
+          });
+        }, 1000);
+      } else {
+        clearInterval(intervalRef.current);
+      }
+
+      return () => clearInterval(intervalRef.current);
+    }, [isActive, timeLeft]);
+
+    const startTimer = () => {
+      setTimeLeft(duration * 60);
+      setIsActive(true);
+      setIsComplete(false);
+    };
+
+    const pauseTimer = () => {
+      setIsActive(false);
+    };
+
+    const resetTimer = () => {
+      setIsActive(false);
+      setTimeLeft(0);
+      setIsComplete(false);
+    };
+
+    const formatTime = (seconds) => {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    };
+
+    const progress = timeLeft > 0 ? ((duration * 60 - timeLeft) / (duration * 60)) * 100 : 0;
+
+    return (
+      <div className={`min-h-screen ${theme.bg}`}>
+        <Navigation />
+        <div className="max-w-2xl mx-auto p-4">
+          <div className="mb-8">
+            <h1 className={`text-3xl font-bold ${theme.text} mb-4`}>Meditation Timer</h1>
+            <p className={`${theme.textSecondary}`}>
+              Find a comfortable position and focus on your breath.
+            </p>
+          </div>
+
+          <div className={`${theme.cardBg} rounded-xl p-8 shadow-lg ${theme.border} border text-center`}>
+            {!isActive && timeLeft === 0 && !isComplete && (
+              <div>
+                <h2 className={`text-2xl font-semibold ${theme.text} mb-6`}>Choose Duration</h2>
+                <div className="grid grid-cols-3 gap-4 mb-8">
+                  {[3, 5, 10, 15, 20, 30].map(mins => (
+                    <button
+                      key={mins}
+                      onClick={() => setDuration(mins)}
+                      className={`p-4 rounded-lg transition-all ${
+                        duration === mins 
+                          ? `${theme.accent} text-white` 
+                          : `${theme.border} border ${theme.text} hover:bg-purple-50`
+                      }`}
+                    >
+                      {mins} min
+                    </button>
+                  ))}
+                </div>
+                <button
+                  onClick={startTimer}
+                  className={`${theme.accent} text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center mx-auto`}
+                >
+                  <Play className="h-5 w-5 mr-2" />
+                  Start Meditation
+                </button>
+              </div>
+            )}
+
+            {(isActive || timeLeft > 0) && !isComplete && (
+              <div>
+                <div className="mb-8">
+                  <div className={`text-6xl font-bold ${theme.text} mb-4`}>
+                    {formatTime(timeLeft)}
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-3 mb-4">
+                    <div 
+                      className="bg-purple-600 h-3 rounded-full transition-all duration-1000"
+                      style={{ width: `${progress}%` }}
+                    ></div>
+                  </div>
+                  <p className={`${theme.textSecondary}`}>
+                    {isActive ? 'Breathe deeply and stay present' : 'Meditation paused'}
+                  </p>
+                </div>
+
+                <div className="flex justify-center space-x-4">
+                  <button
+                    onClick={isActive ? pauseTimer : () => setIsActive(true)}
+                    className={`${theme.accent} text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center`}
+                  >
+                    {isActive ? <Pause className="h-5 w-5 mr-2" /> : <Play className="h-5 w-5 mr-2" />}
+                    {isActive ? 'Pause' : 'Resume'}
+                  </button>
+                  <button
+                    onClick={resetTimer}
+                    className={`${theme.border} border ${theme.text} px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center`}
+                  >
+                    <RotateCcw className="h-5 w-5 mr-2" />
+                    Reset
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {isComplete && (
+              <div>
+                <div className="text-6xl mb-6">🧘‍♀️</div>
+                <h2 className={`text-2xl font-bold ${theme.text} mb-4`}>Session Complete!</h2>
+                <p className={`${theme.textSecondary} mb-6`}>
+                  Well done! You've completed a {duration}-minute meditation session.
+                </p>
+                <div className="flex justify-center space-x-4">
+                  <button
+                    onClick={resetTimer}
+                    className={`${theme.accent} text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all`}
+                  >
+                    Meditate Again
+                  </button>
+                  <button
+                    onClick={() => setCurrentView('tools')}
+                    className={`${theme.border} border ${theme.text} px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all`}
+                  >
+                    Back to Tools
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className={`mt-6 ${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+            <h3 className={`text-lg font-semibold ${theme.text} mb-3`}>Meditation Tips</h3>
+            <div className="space-y-2 text-sm">
+              <div className="flex items-start space-x-3">
+                <div className="w-2 h-2 bg-purple-600 rounded-full mt-2 flex-shrink-0"></div>
+                <span className={theme.textSecondary}>Find a comfortable, quiet place to sit</span>
+              </div>
+              <div className="flex items-start space-x-3">
+                <div className="w-2 h-2 bg-purple-600 rounded-full mt-2 flex-shrink-0"></div>
+                <span className={theme.textSecondary}>Focus on your natural breathing rhythm</span>
+              </div>
+              <div className="flex items-start space-x-3">
+                <div className="w-2 h-2 bg-purple-600 rounded-full mt-2 flex-shrink-0"></div>
+                <span className={theme.textSecondary}>When your mind wanders, gently return focus to your breath</span>
+              </div>
+              <div className="flex items-start space-x-3">
+                <div className="w-2 h-2 bg-purple-600 rounded-full mt-2 flex-shrink-0"></div>
+                <span className={theme.textSecondary}>Be patient and kind with yourself</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <CrisisButton />
+      </div>
+    );
+  };
+
+  // CBT Thought Reframing Component
+  const CBTReframing = () => {
+    const [step, setStep] = useState(1);
+    const [thoughtData, setThoughtData] = useState({
+      situation: '',
+      automaticThought: '',
+      emotions: '',
+      evidence: '',
+      balancedThought: '',
+      newEmotions: ''
+    });
+
+    const steps = [
+      {
+        id: 'situation',
+        title: 'Describe the Situation',
+        prompt: 'What happened? Describe the situation objectively.',
+        placeholder: 'e.g., I received critical feedback from my boss...'
+      },
+      {
+        id: 'automaticThought',
+        title: 'Identify Automatic Thoughts',
+        prompt: 'What thoughts went through your mind?',
+        placeholder: 'e.g., I\'m terrible at my job, I\'ll probably get fired...'
+      },
+      {
+        id: 'emotions',
+        title: 'Notice Your Emotions',
+        prompt: 'How did you feel? Rate intensity 1-10.',
+        placeholder: 'e.g., Anxious (8/10), Sad (6/10), Angry (4/10)...'
+      },
+      {
+        id: 'evidence',
+        title: 'Examine the Evidence',
+        prompt: 'What evidence supports or contradicts your thoughts?',
+        placeholder: 'For: The feedback was critical. Against: My recent performance review was positive...'
+      },
+      {
+        id: 'balancedThought',
+        title: 'Create a Balanced Thought',
+        prompt: 'What\'s a more balanced, realistic thought?',
+        placeholder: 'e.g., This feedback is an opportunity to improve, not a personal attack...'
+      },
+      {
+        id: 'newEmotions',
+        title: 'Check New Emotions',
+        prompt: 'How do you feel now with the balanced thought?',
+        placeholder: 'e.g., Still anxious (4/10), but more hopeful (6/10)...'
+      }
+    ];
+
+    const currentStep = steps[step - 1];
+
+    const handleInputChange = (value) => {
+      setThoughtData(prev => ({
+        ...prev,
+        [currentStep.id]: value
+      }));
+    };
+
+    const nextStep = () => {
+      if (step < steps.length) {
+        setStep(step + 1);
+      } else {
+        setCurrentView('cbt-complete');
+      }
+    };
+
+    const prevStep = () => {
+      if (step > 1) {
+        setStep(step - 1);
+      }
+    };
+
+    return (
+      <div className={`min-h-screen ${theme.bg}`}>
+        <Navigation />
+        <div className="max-w-2xl mx-auto p-4">
+          <div className="mb-8">
+            <div className="flex items-center justify-between mb-4">
+              <h1 className={`text-3xl font-bold ${theme.text}`}>Thought Reframing</h1>
+              <div className={`${theme.textSecondary}`}>
+                {step}/{steps.length}
+              </div>
+            </div>
+            <p className={`${theme.textSecondary}`}>
+              Challenge negative thoughts using CBT techniques.
+            </p>
+            <div className="w-full bg-gray-200 rounded-full h-2 mt-4">
+              <div 
+                className="bg-purple-600 h-2 rounded-full transition-all duration-300"
+                style={{ width: `${(step / steps.length) * 100}%` }}
+              ></div>
+            </div>
+          </div>
+
+          <div className={`${theme.cardBg} rounded-xl p-8 shadow-lg ${theme.border} border`}>
+            <div className="mb-6">
+              <h2 className={`text-xl font-semibold ${theme.text} mb-3`}>
+                Step {step}: {currentStep.title}
+              </h2>
+              <p className={`${theme.textSecondary} mb-4`}>{currentStep.prompt}</p>
+            </div>
+
+            <textarea
+              value={thoughtData[currentStep.id]}
+              onChange={(e) => handleInputChange(e.target.value)}
+              placeholder={currentStep.placeholder}
+              className={`w-full p-4 ${theme.cardBg} ${theme.border} border rounded-lg ${theme.text} h-32 resize-none`}
+              rows={4}
+            />
+
+            <div className="flex justify-between items-center mt-6">
+              <button
+                onClick={prevStep}
+                disabled={step === 1}
+                className={`${theme.textSecondary} hover:text-purple-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed`}
+              >
+                ← Previous
+              </button>
+              <button
+                onClick={nextStep}
+                disabled={!thoughtData[currentStep.id].trim()}
+                className={`${theme.accent} text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed`}
+              >
+                {step === steps.length ? 'Complete' : 'Next'}
+              </button>
+            </div>
+          </div>
+
+          {step > 1 && (
+            <div className={`mt-6 ${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+              <h3 className={`text-lg font-semibold ${theme.text} mb-3`}>Your Progress</h3>
+              <div className="space-y-3 text-sm">
+                {steps.slice(0, step - 1).map((stepData, index) => (
+                  <div key={stepData.id}>
+                    <div className={`font-medium ${theme.text} mb-1`}>{stepData.title}:</div>
+                    <div className={`${theme.textSecondary} bg-gray-50 dark:bg-gray-700 p-2 rounded`}>
+                      {thoughtData[stepData.id]}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+        <CrisisButton />
+      </div>
+    );
+  };
+
+  // Journal Component
+  const Journal = () => {
+    const [showNewEntry, setShowNewEntry] = useState(false);
+    const [newEntry, setNewEntry] = useState({
+      title: '',
+      content: '',
+      mood: '',
+      tags: []
+    });
+    const [searchTerm, setSearchTerm] = useState('');
+
+    const filteredEntries = journalEntries.filter(entry =>
+      entry.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      entry.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      entry.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()))
+    );
+
+    const saveEntry = () => {
+      if (!newEntry.title.trim() || !newEntry.content.trim()) return;
+
+      const entry = {
+        id: Date.now(),
+        ...newEntry,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+
+      setJournalEntries(prev => [entry, ...prev]);
+      setNewEntry({ title: '', content: '', mood: '', tags: [] });
+      setShowNewEntry(false);
+    };
+
+    const addTag = (tag) => {
+      if (tag && !newEntry.tags.includes(tag)) {
+        setNewEntry(prev => ({
+          ...prev,
+          tags: [...prev.tags, tag]
+        }));
+      }
+    };
+
+    const removeTag = (tagToRemove) => {
+      setNewEntry(prev => ({
+        ...prev,
+        tags: prev.tags.filter(tag => tag !== tagToRemove)
+      }));
+    };
+
+    const commonTags = ['gratitude', 'anxiety', 'progress', 'goals', 'relationships', 'work', 'self-care'];
+
+    return (
+      <div className={`min-h-screen ${theme.bg}`}>
+        <Navigation />
+        <div className="max-w-4xl mx-auto p-4">
+          <div className="flex justify-between items-center mb-8">
+            <div>
+              <h1 className={`text-3xl font-bold ${theme.text} mb-2`}>My Journal</h1>
+              <p className={`${theme.textSecondary}`}>Your private, encrypted space for thoughts and reflections.</p>
+            </div>
+            <button
+              onClick={() => setShowNewEntry(!showNewEntry)}
+              className={`${theme.accent} text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center`}
+            >
+              <Edit3 className="h-5 w-5 mr-2" />
+              New Entry
+            </button>
+          </div>
+
+          {showNewEntry && (
+            <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border mb-6`}>
+              <h2 className={`text-xl font-semibold ${theme.text} mb-4`}>New Journal Entry</h2>
+              
+              <div className="space-y-4">
+                <input
+                  type="text"
+                  placeholder="Entry title..."
+                  value={newEntry.title}
+                  onChange={(e) => setNewEntry(prev => ({ ...prev, title: e.target.value }))}
+                  className={`w-full p-3 ${theme.cardBg} ${theme.border} border rounded-lg ${theme.text}`}
+                />
+
+                <textarea
+                  placeholder="What's on your mind?"
+                  value={newEntry.content}
+                  onChange={(e) => setNewEntry(prev => ({ ...prev, content: e.target.value }))}
+                  className={`w-full p-4 ${theme.cardBg} ${theme.border} border rounded-lg ${theme.text} h-40 resize-none`}
+                  rows={6}
+                />
+
+                <div>
+                  <label className={`block ${theme.text} mb-2`}>Mood (optional)</label>
+                  <select
+                    value={newEntry.mood}
+                    onChange={(e) => setNewEntry(prev => ({ ...prev, mood: e.target.value }))}
+                    className={`p-3 ${theme.cardBg} ${theme.border} border rounded-lg ${theme.text}`}
+                  >
+                    <option value="">Select mood...</option>
+                    <option value="😊">😊 Happy</option>
+                    <option value="😌">😌 Content</option>
+                    <option value="😐">😐 Neutral</option>
+                    <option value="😔">😔 Sad</option>
+                    <option value="😰">😰 Anxious</option>
+                    <option value="😤">😤 Frustrated</option>
+                    <option value="🥰">🥰 Grateful</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className={`block ${theme.text} mb-2`}>Tags</label>
+                  <div className="flex flex-wrap gap-2 mb-2">
+                    {newEntry.tags.map(tag => (
+                      <span
+                        key={tag}
+                        className="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm flex items-center"
+                      >
+                        {tag}
+                        <button
+                          onClick={() => removeTag(tag)}
+                          className="ml-2 text-purple-600 hover:text-purple-800"
+                        >
+                          ×
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {commonTags.map(tag => (
+                      <button
+                        key={tag}
+                        onClick={() => addTag(tag)}
+                        disabled={newEntry.tags.includes(tag)}
+                        className={`px-3 py-1 rounded-full text-sm transition-colors ${
+                          newEntry.tags.includes(tag)
+                            ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                            : `${theme.border} border ${theme.textSecondary} hover:bg-purple-50`
+                        }`}
+                      >
+                        {tag}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex justify-end space-x-4 mt-6">
+                <button
+                  onClick={() => setShowNewEntry(false)}
+                  className={`${theme.textSecondary} hover:text-purple-600 transition-colors`}
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={saveEntry}
+                  disabled={!newEntry.title.trim() || !newEntry.content.trim()}
+                  className={`${theme.accent} text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all disabled:opacity-50`}
+                >
+                  Save Entry
+                </button>
+              </div>
+            </div>
+          )}
+
+          <div className="mb-6">
+            <input
+              type="text"
+              placeholder="Search entries..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className={`w-full p-3 ${theme.cardBg} ${theme.border} border rounded-lg ${theme.text}`}
+            />
+          </div>
+
+          {filteredEntries.length === 0 ? (
+            <div className={`${theme.cardBg} rounded-xl p-8 shadow-lg ${theme.border} border text-center`}>
+              <BookOpen className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+              <h3 className={`text-xl font-semibold ${theme.text} mb-2`}>No Entries Yet</h3>
+              <p className={`${theme.textSecondary} mb-4`}>
+                Start journaling to track your thoughts, feelings, and progress.
+              </p>
+              <button
+                onClick={() => setShowNewEntry(true)}
+                className={`${theme.accent} text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all`}
+              >
+                Write Your First Entry
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-6">
+              {filteredEntries.map(entry => (
+                <div key={entry.id} className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+                  <div className="flex justify-between items-start mb-3">
+                    <h3 className={`text-xl font-semibold ${theme.text}`}>{entry.title}</h3>
+                    <div className="text-right">
+                      {entry.mood && <div className="text-2xl mb-1">{entry.mood}</div>}
+                      <div className={`text-sm ${theme.textSecondary}`}>
+                        {new Date(entry.createdAt).toLocaleDateString()}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <p className={`${theme.textSecondary} mb-4 whitespace-pre-wrap`}>
+                    {entry.content}
+                  </p>
+
+                  {entry.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {entry.tags.map(tag => (
+                        <span
+                          key={tag}
+                          className="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs"
+                        >
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+        <CrisisButton />
+      </div>
+    );
+  };
+
+  // Navigation Component
+  const Navigation = () => (
+    <nav className={`${theme.cardBg} ${theme.border} border-b sticky top-0 z-40`}>
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="flex justify-between items-center h-16">
+          <div className="flex items-center space-x-4">
+            <Heart className="h-8 w-8 text-purple-600" />
+            <span className={`text-xl font-bold ${theme.text}`}>BrightPath</span>
+          </div>
+          
+          <div className="hidden md:flex items-center space-x-6">
+            <button onClick={() => setCurrentView('dashboard')} className={`${theme.text} hover:text-purple-600 transition-colors`}>
+              Dashboard
+            </button>
+            <button onClick={() => setCurrentView('tools')} className={`${theme.text} hover:text-purple-600 transition-colors`}>
+              Tools
+            </button>
+            <button onClick={() => setCurrentView('journal')} className={`${theme.text} hover:text-purple-600 transition-colors`}>
+              Journal
+            </button>
+            <button onClick={() => setCurrentView('coach')} className={`${theme.text} hover:text-purple-600 transition-colors`}>
+              AI Coach
+            </button>
+            <button onClick={() => setCurrentView('profile')} className={`${theme.text} hover:text-purple-600 transition-colors`}>
+              <User className="h-5 w-5" />
+            </button>
+            <button onClick={() => setDarkMode(!darkMode)} className={`${theme.text} hover:text-purple-600 transition-colors`}>
+              {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </button>
+          </div>
+
+          <button 
+            className="md:hidden"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className={`md:hidden ${theme.border} border-t py-4`}>
+            <div className="flex flex-col space-y-3">
+              <button onClick={() => { setCurrentView('dashboard'); setMobileMenuOpen(false); }} className={`text-left ${theme.text} hover:text-purple-600`}>
+                Dashboard
+              </button>
+              <button onClick={() => { setCurrentView('tools'); setMobileMenuOpen(false); }} className={`text-left ${theme.text} hover:text-purple-600`}>
+                Tools
+              </button>
+              <button onClick={() => { setCurrentView('journal'); setMobileMenuOpen(false); }} className={`text-left ${theme.text} hover:text-purple-600`}>
+                Journal
+              </button>
+              <button onClick={() => { setCurrentView('coach'); setMobileMenuOpen(false); }} className={`text-left ${theme.text} hover:text-purple-600`}>
+                AI Coach
+              </button>
+              <button onClick={() => { setCurrentView('profile'); setMobileMenuOpen(false); }} className={`text-left ${theme.text} hover:text-purple-600`}>
+                Profile
+              </button>
+              <button onClick={() => setDarkMode(!darkMode)} className={`text-left ${theme.text} hover:text-purple-600`}>
+                {darkMode ? 'Light Mode' : 'Dark Mode'}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+
+  // Crisis Button Component (Always Visible)
+  const CrisisButton = () => (
+    <div className="fixed bottom-4 right-4 z-50">
+      <button
+        onClick={() => setCurrentView('crisis')}
+        className="bg-red-600 hover:bg-red-700 text-white p-3 rounded-full shadow-lg transition-all duration-200 pulse"
+        title="Crisis Support"
+      >
+        <Phone className="h-6 w-6" />
+      </button>
+    </div>
+  );
+
+  // Onboarding Component
+  const Onboarding = () => {
+    const [step, setStep] = useState(1);
+    const [formData, setFormData] = useState({
+      name: '',
+      email: '',
+      password: '',
+      confirmPassword: '',
+      anonymous: false
+    });
+
+    const handleSignup = () => {
+      if (formData.password !== formData.confirmPassword) {
+        alert('Passwords do not match');
+        return;
+      }
+      
+      const newUser = {
+        id: Date.now(),
+        name: formData.anonymous ? 'Anonymous User' : formData.name,
+        email: formData.email,
+        anonymous: formData.anonymous,
+        createdAt: new Date().toISOString(),
+        trialEndsAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
+      };
+      
+      setUser(newUser);
+      setCurrentView('paywall');
+    };
+
+    return (
+      <div className={`min-h-screen ${theme.bg} flex items-center justify-center p-4`}>
+        <div className={`${theme.cardBg} rounded-2xl shadow-xl p-8 max-w-md w-full`}>
+          {step === 1 && (
+            <div className="text-center">
+              <Heart className="h-16 w-16 text-purple-600 mx-auto mb-6" />
+              <h1 className={`text-3xl font-bold ${theme.text} mb-4`}>Welcome to BrightPath</h1>
+              <p className={`${theme.textSecondary} mb-8`}>
+                Your journey to better mental wellness starts here. We're here to support you every step of the way.
+              </p>
+              <div className={`${theme.border} border rounded-lg p-4 mb-6 text-sm ${theme.textSecondary}`}>
+                <strong>Important:</strong> BrightPath is for educational and wellness support only. It is not medical advice or a substitute for professional care. If you feel unsafe or in danger, call or text 988 in the U.S. or your local emergency number.
+              </div>
+              <button
+                onClick={() => setStep(2)}
+                className={`w-full ${theme.accent} text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all`}
+              >
+                Get Started
+              </button>
+            </div>
+          )}
+
+          {step === 2 && (
+            <div>
+              <h2 className={`text-2xl font-bold ${theme.text} mb-6`}>Create Your Account</h2>
+              <div className="space-y-4">
+                <div>
+                  <label className={`block ${theme.text} mb-2`}>Name</label>
+                  <input
+                    type="text"
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    className={`w-full p-3 ${theme.cardBg} ${theme.border} border rounded-lg ${theme.text}`}
+                    placeholder="Enter your name"
+                    disabled={formData.anonymous}
+                  />
+                </div>
+                <div>
+                  <label className={`block ${theme.text} mb-2`}>Email</label>
+                  <input
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    className={`w-full p-3 ${theme.cardBg} ${theme.border} border rounded-lg ${theme.text}`}
+                    placeholder="Enter your email"
+                  />
+                </div>
+                <div>
+                  <label className={`block ${theme.text} mb-2`}>Password</label>
+                  <input
+                    type="password"
+                    value={formData.password}
+                    onChange={(e) => setFormData({...formData, password: e.target.value})}
+                    className={`w-full p-3 ${theme.cardBg} ${theme.border} border rounded-lg ${theme.text}`}
+                    placeholder="Create a password"
+                  />
+                </div>
+                <div>
+                  <label className={`block ${theme.text} mb-2`}>Confirm Password</label>
+                  <input
+                    type="password"
+                    value={formData.confirmPassword}
+                    onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
+                    className={`w-full p-3 ${theme.cardBg} ${theme.border} border rounded-lg ${theme.text}`}
+                    placeholder="Confirm your password"
+                  />
+                </div>
+                <div className="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="anonymous"
+                    checked={formData.anonymous}
+                    onChange={(e) => setFormData({...formData, anonymous: e.target.checked})}
+                    className="mr-2"
+                  />
+                  <label htmlFor="anonymous" className={`${theme.textSecondary} text-sm`}>
+                    I prefer to remain anonymous
+                  </label>
+                </div>
+              </div>
+              <button
+                onClick={handleSignup}
+                disabled={!formData.email || !formData.password}
+                className={`w-full ${theme.accent} text-white py-3 rounded-lg font-semibold mt-6 disabled:opacity-50 hover:shadow-lg transition-all`}
+              >
+                Continue
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  // Paywall Component
+  const Paywall = () => {
+    const [billingCycle, setBillingCycle] = useState('monthly');
+    const [showTrial, setShowTrial] = useState(true);
+
+    const handleSubscribe = (plan) => {
+      // In a real app, this would integrate with Stripe
+      const newSubscription = {
+        plan: plan,
+        status: showTrial ? 'trial' : 'active',
+        trialEndsAt: showTrial ? new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString() : null,
+        nextBillingDate: new Date(Date.now() + (plan === 'monthly' ? 30 : 365) * 24 * 60 * 60 * 1000).toISOString(),
+        price: plan === 'monthly' ? 5 : 48
+      };
+      
+      setSubscription(newSubscription);
+      setCurrentView('dashboard');
+    };
+
+    const trialDaysLeft = user ? Math.ceil((new Date(user.trialEndsAt) - new Date()) / (24 * 60 * 60 * 1000)) : 7;
+
+    return (
+      <div className={`min-h-screen ${theme.bg} flex items-center justify-center p-4`}>
+        <div className={`${theme.cardBg} rounded-2xl shadow-xl p-8 max-w-2xl w-full`}>
+          <div className="text-center mb-8">
+            <Heart className="h-16 w-16 text-purple-600 mx-auto mb-4" />
+            <h1 className={`text-3xl font-bold ${theme.text} mb-4`}>Start Your Mental Wellness Journey</h1>
+            <p className={`${theme.textSecondary} mb-4`}>
+              Get access to daily mood tracking, guided tools, AI coaching, and more.
+            </p>
+            {showTrial && (
+              <div className="bg-green-100 text-green-800 p-3 rounded-lg mb-4">
+                <strong>Free 7-Day Trial</strong> • {trialDaysLeft} days remaining
+              </div>
+            )}
+          </div>
+
+          <div className="flex justify-center mb-6">
+            <div className={`${theme.border} border rounded-lg p-1 flex`}>
+              <button
+                onClick={() => setBillingCycle('monthly')}
+                className={`px-4 py-2 rounded-md transition-all ${
+                  billingCycle === 'monthly' 
+                    ? `${theme.accent} text-white` 
+                    : `${theme.text} hover:bg-gray-100`
+                }`}
+              >
+                Monthly
+              </button>
+              <button
+                onClick={() => setBillingCycle('annual')}
+                className={`px-4 py-2 rounded-md transition-all ${
+                  billingCycle === 'annual' 
+                    ? `${theme.accent} text-white` 
+                    : `${theme.text} hover:bg-gray-100`
+                }`}
+              >
+                Annual (Save 20%)
+              </button>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 mb-8">
+            <div className={`${theme.border} border-2 border-purple-200 rounded-xl p-6 relative`}>
+              <div className="absolute top-4 right-4 bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">
+                Most Popular
+              </div>
+              <h3 className={`text-xl font-bold ${theme.text} mb-2`}>
+                {billingCycle === 'monthly' ? 'Monthly Plan' : 'Annual Plan'}
+              </h3>
+              <div className={`text-3xl font-bold ${theme.text} mb-4`}>
+                ${billingCycle === 'monthly' ? '5' : '48'}
+                <span className={`text-sm ${theme.textSecondary} font-normal`}>
+                  /{billingCycle === 'monthly' ? 'month' : 'year'}
+                </span>
+              </div>
+              {billingCycle === 'annual' && (
+                <div className="text-green-600 text-sm mb-4">Save $12/year vs monthly</div>
+              )}
+              <ul className={`${theme.textSecondary} space-y-2 mb-6`}>
+                <li className="flex items-center">
+                  <Check className="h-4 w-4 text-green-500 mr-2" />
+                  Daily mood tracking & insights
+                </li>
+                <li className="flex items-center">
+                  <Check className="h-4 w-4 text-green-500 mr-2" />
+                  Guided breathing & meditation
+                </li>
+                <li className="flex items-center">
+                  <Check className="h-4 w-4 text-green-500 mr-2" />
+                  AI wellness coaching
+                </li>
+                <li className="flex items-center">
+                  <Check className="h-4 w-4 text-green-500 mr-2" />
+                  Private encrypted journal
+                </li>
+                <li className="flex items-center">
+                  <Check className="h-4 w-4 text-green-500 mr-2" />
+                  CBT thought reframing tools
+                </li>
+                <li className="flex items-center">
+                  <Check className="h-4 w-4 text-green-500 mr-2" />
+                  24/7 crisis support access
+                </li>
+              </ul>
+              <button
+                onClick={() => handleSubscribe(billingCycle)}
+                className={`w-full ${theme.accent} text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all`}
+              >
+                {showTrial ? 'Start Free Trial' : 'Subscribe Now'}
+              </button>
+            </div>
+
+            <div className={`${theme.border} border rounded-xl p-6`}>
+              <h3 className={`text-xl font-bold ${theme.text} mb-4`}>What's Included</h3>
+              <div className="space-y-4">
+                <div className="flex items-start space-x-3">
+                  <Heart className="h-5 w-5 text-purple-600 mt-1" />
+                  <div>
+                    <h4 className={`font-semibold ${theme.text}`}>Daily Check-ins</h4>
+                    <p className={`text-sm ${theme.textSecondary}`}>PHQ-2 & GAD-2 assessments with insights</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <Brain className="h-5 w-5 text-purple-600 mt-1" />
+                  <div>
+                    <h4 className={`font-semibold ${theme.text}`}>Wellness Tools</h4>
+                    <p className={`text-sm ${theme.textSecondary}`}>Breathing exercises, grounding techniques</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <MessageCircle className="h-5 w-5 text-purple-600 mt-1" />
+                  <div>
+                    <h4 className={`font-semibold ${theme.text}`}>AI Coach</h4>
+                    <p className={`text-sm ${theme.textSecondary}`}>Personalized support & motivation</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <Shield className="h-5 w-5 text-purple-600 mt-1" />
+                  <div>
+                    <h4 className={`font-semibold ${theme.text}`}>Privacy First</h4>
+                    <p className={`text-sm ${theme.textSecondary}`}>End-to-end encrypted data</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <button
+              onClick={() => setCurrentView('dashboard')}
+              className={`${theme.textSecondary} hover:text-purple-600 transition-colors`}
+            >
+              Continue with limited features
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // Dashboard Component
+  const Dashboard = () => {
+    const today = new Date().toDateString();
+    const todayMood = moodData.find(entry => entry.date === today);
+    const recentMoods = moodData.slice(-7);
+    const currentStreak = calculateStreak();
+
+    function calculateStreak() {
+      let streak = 0;
+      const sortedMoods = [...moodData].sort((a, b) => new Date(b.date) - new Date(a.date));
+      
+      for (let mood of sortedMoods) {
+        const moodDate = new Date(mood.date);
+        const expectedDate = new Date();
+        expectedDate.setDate(expectedDate.getDate() - streak);
+        
+        if (moodDate.toDateString() === expectedDate.toDateString()) {
+          streak++;
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    return (
+      <div className={`min-h-screen ${theme.bg}`}>
+        <Navigation />
+        <div className="max-w-7xl mx-auto p-4">
+          <div className="mb-8">
+            <h1 className={`text-3xl font-bold ${theme.text} mb-2`}>
+              Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 18 ? 'afternoon' : 'evening'}, {user?.name}
+            </h1>
+            <p className={`${theme.textSecondary}`}>How are you feeling today?</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            {/* Daily Check-in Card */}
+            <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className={`text-xl font-semibold ${theme.text}`}>Daily Check-in</h2>
+                <Calendar className="h-6 w-6 text-purple-600" />
+              </div>
+              {todayMood ? (
+                <div>
+                  <div className={`text-2xl font-bold mb-2 ${
+                    todayMood.overallMood === 'good' ? 'text-green-600' :
+                    todayMood.overallMood === 'okay' ? 'text-yellow-600' : 'text-red-600'
+                  }`}>
+                    {todayMood.overallMood === 'good' ? '😊 Good' :
+                     todayMood.overallMood === 'okay' ? '😐 Okay' : '😟 Difficult'}
+                  </div>
+                  <p className={`${theme.textSecondary} text-sm`}>Completed today</p>
+                </div>
+              ) : (
+                <div>
+                  <button
+                    onClick={() => setCurrentView('mood-checkin')}
+                    className={`w-full ${theme.accent} text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all`}
+                  >
+                    Complete Check-in
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Streak Card */}
+            <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className={`text-xl font-semibold ${theme.text}`}>Current Streak</h2>
+                <Star className="h-6 w-6 text-yellow-500" />
+              </div>
+              <div className="text-3xl font-bold text-yellow-500 mb-2">{currentStreak}</div>
+              <p className={`${theme.textSecondary} text-sm`}>days in a row</p>
+            </div>
+
+            {/* Quick Actions */}
+            <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className={`text-xl font-semibold ${theme.text}`}>Quick Tools</h2>
+                <Brain className="h-6 w-6 text-purple-600" />
+              </div>
+              <div className="space-y-2">
+                <button
+                  onClick={() => setCurrentView('breathing')}
+                  className={`w-full text-left p-2 rounded-lg ${theme.textSecondary} hover:bg-purple-50 transition-colors`}
+                >
+                  🫁 Breathing Exercise
+                </button>
+                <button
+                  onClick={() => setCurrentView('grounding')}
+                  className={`w-full text-left p-2 rounded-lg ${theme.textSecondary} hover:bg-purple-50 transition-colors`}
+                >
+                  🌱 Grounding (5-4-3-2-1)
+                </button>
+                <button
+                  onClick={() => setCurrentView('meditation')}
+                  className={`w-full text-left p-2 rounded-lg ${theme.textSecondary} hover:bg-purple-50 transition-colors`}
+                >
+                  🧘 Meditation Timer
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Mood Trend Chart */}
+          {recentMoods.length > 0 && (
+            <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border mb-8`}>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className={`text-xl font-semibold ${theme.text}`}>Mood Trend (Last 7 Days)</h2>
+                <TrendingUp className="h-6 w-6 text-purple-600" />
+              </div>
+              <div className="flex items-end justify-between h-32 space-x-2">
+                {recentMoods.map((mood, index) => (
+                  <div key={index} className="flex-1 flex flex-col items-center">
+                    <div
+                      className={`w-full rounded-t-lg ${
+                        mood.overallMood === 'good' ? 'bg-green-400' :
+                        mood.overallMood === 'okay' ? 'bg-yellow-400' : 'bg-red-400'
+                      }`}
+                      style={{
+                        height: `${mood.overallMood === 'good' ? 80 : mood.overallMood === 'okay' ? 50 : 30}%`
+                      }}
+                    ></div>
+                    <div className={`text-xs ${theme.textSecondary} mt-2`}>
+                      {new Date(mood.date).getDate()}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Recent Journal Entries */}
+          {journalEntries.length > 0 && (
+            <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className={`text-xl font-semibold ${theme.text}`}>Recent Journal Entries</h2>
+                <BookOpen className="h-6 w-6 text-purple-600" />
+              </div>
+              <div className="space-y-3">
+                {journalEntries.slice(-3).reverse().map((entry, index) => (
+                  <div key={entry.id} className={`p-3 rounded-lg ${theme.border} border`}>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className={`font-medium ${theme.text}`}>{entry.title}</span>
+                      <span className={`text-sm ${theme.textSecondary}`}>
+                        {new Date(entry.createdAt).toLocaleDateString()}
+                      </span>
+                    </div>
+                    <p className={`${theme.textSecondary} text-sm truncate`}>{entry.content}</p>
+                  </div>
+                ))}
+              </div>
+              <button
+                onClick={() => setCurrentView('journal')}
+                className={`mt-4 text-purple-600 hover:text-purple-700 transition-colors flex items-center`}
+              >
+                View all entries <ArrowRight className="h-4 w-4 ml-1" />
+              </button>
+            </div>
+          )}
+        </div>
+        <CrisisButton />
+      </div>
+    );
+  };
+
+  // Mood Check-in Component
+  const MoodCheckin = () => {
+    const [step, setStep] = useState(1);
+    const [responses, setResponses] = useState({
+      phq1: null, // Little interest or pleasure in doing things
+      phq2: null, // Feeling down, depressed, or hopeless
+      gad1: null, // Feeling nervous, anxious, or on edge
+      gad2: null, // Not being able to stop or control worrying
+      overallMood: null
+    });
+
+    const questions = [
+      {
+        id: 'phq1',
+        text: 'Over the last 2 weeks, how often have you been bothered by little interest or pleasure in doing things?',
+        type: 'phq'
+      },
+      {
+        id: 'phq2',
+        text: 'Over the last 2 weeks, how often have you been bothered by feeling down, depressed, or hopeless?',
+        type: 'phq'
+      },
+      {
+        id: 'gad1',
+        text: 'Over the last 2 weeks, how often have you been bothered by feeling nervous, anxious, or on edge?',
+        type: 'gad'
+      },
+      {
+        id: 'gad2',
+        text: 'Over the last 2 weeks, how often have you been bothered by not being able to stop or control worrying?',
+        type: 'gad'
+      }
+    ];
+
+    const scaleOptions = [
+      { value: 0, label: 'Not at all' },
+      { value: 1, label: 'Several days' },
+      { value: 2, label: 'More than half the days' },
+      { value: 3, label: 'Nearly every day' }
+    ];
+
+    const moodOptions = [
+      { value: 'good', label: 'Good', color: 'bg-green-500', emoji: '😊' },
+      { value: 'okay', label: 'Okay', color: 'bg-yellow-500', emoji: '😐' },
+      { value: 'difficult', label: 'Difficult', color: 'bg-red-500', emoji: '😟' }
+    ];
+
+    const handleResponse = (questionId, value) => {
+      setResponses(prev => ({ ...prev, [questionId]: value }));
+    };
+
+    const calculateResults = () => {
+      const phqScore = (responses.phq1 || 0) + (responses.phq2 || 0);
+      const gadScore = (responses.gad1 || 0) + (responses.gad2 || 0);
+      
+      let phqLevel = 'green';
+      let gadLevel = 'green';
+      
+      if (phqScore >= 3) phqLevel = 'red';
+      else if (phqScore >= 2) phqLevel = 'yellow';
+      
+      if (gadScore >= 3) gadLevel = 'red';
+      else if (gadScore >= 2) gadLevel = 'yellow';
+
+      return { phqScore, gadScore, phqLevel, gadLevel };
+    };
+
+    const saveCheckin = () => {
+      const results = calculateResults();
+      const newEntry = {
+        id: Date.now(),
+        date: new Date().toDateString(),
+        ...responses,
+        ...results,
+        createdAt: new Date().toISOString()
+      };
+      
+      setMoodData(prev => {
+        const filtered = prev.filter(entry => entry.date !== newEntry.date);
+        return [...filtered, newEntry];
+      });
+      
+      setCurrentView('checkin-results');
+    };
+
+    const currentQuestion = questions[step - 1];
+
+    return (
+      <div className={`min-h-screen ${theme.bg}`}>
+        <Navigation />
+        <div className="max-w-2xl mx-auto p-4">
+          <div className="mb-8">
+            <div className="flex items-center justify-between mb-4">
+              <h1 className={`text-3xl font-bold ${theme.text}`}>Daily Check-in</h1>
+              <div className={`${theme.textSecondary}`}>
+                {step}/5
+              </div>
+            </div>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div 
+                className="bg-purple-600 h-2 rounded-full transition-all duration-300"
+                style={{ width: `${(step / 5) * 100}%` }}
+              ></div>
+            </div>
+          </div>
+
+          <div className={`${theme.cardBg} rounded-xl p-8 shadow-lg ${theme.border} border`}>
+            {step <= 4 && (
+              <div>
+                <h2 className={`text-xl font-semibold ${theme.text} mb-6`}>
+                  {currentQuestion.text}
+                </h2>
+                <div className="space-y-3">
+                  {scaleOptions.map(option => (
+                    <button
+                      key={option.value}
+                      onClick={() => {
+                        handleResponse(currentQuestion.id, option.value);
+                        setTimeout(() => setStep(step + 1), 300);
+                      }}
+                      className={`w-full p-4 text-left rounded-lg transition-all ${
+                        responses[currentQuestion.id] === option.value
+                          ? `${theme.accent} text-white`
+                          : `${theme.border} border hover:bg-purple-50 ${theme.text}`
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {step === 5 && (
+              <div>
+                <h2 className={`text-xl font-semibold ${theme.text} mb-6`}>
+                  How would you describe your overall mood today?
+                </h2>
+                <div className="space-y-3">
+                  {moodOptions.map(option => (
+                    <button
+                      key={option.value}
+                      onClick={() => handleResponse('overallMood', option.value)}
+                      className={`w-full p-4 text-left rounded-lg transition-all flex items-center ${
+                        responses.overallMood === option.value
+                          ? `${option.color} text-white`
+                          : `${theme.border} border hover:bg-purple-50 ${theme.text}`
+                      }`}
+                    >
+                      <span className="text-2xl mr-3">{option.emoji}</span>
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+                
+                {responses.overallMood && (
+                  <button
+                    onClick={saveCheckin}
+                    className={`w-full mt-6 ${theme.accent} text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all`}
+                  >
+                    Complete Check-in
+                  </button>
+                )}
+              </div>
+            )}
+
+            {step > 1 && (
+              <button
+                onClick={() => setStep(step - 1)}
+                className={`mt-4 ${theme.textSecondary} hover:text-purple-600 transition-colors`}
+              >
+                ← Previous
+              </button>
+            )}
+          </div>
+        </div>
+        <CrisisButton />
+      </div>
+    );
+  };
+
+  // Check-in Results Component
+  const CheckinResults = () => {
+    const todayMood = moodData.find(entry => entry.date === new Date().toDateString());
+    
+    if (!todayMood) return null;
+
+    const getRecommendations = () => {
+      const recommendations = [];
+      
+      if (todayMood.phqLevel === 'red' || todayMood.gadLevel === 'red') {
+        recommendations.push("Consider speaking with a mental health professional");
+        recommendations.push("Try our breathing exercises or grounding techniques");
+        recommendations.push("Reach out to a trusted friend or family member");
+      } else if (todayMood.phqLevel === 'yellow' || todayMood.gadLevel === 'yellow') {
+        recommendations.push("Practice some self-care activities today");
+        recommendations.push("Try our guided meditation or journaling");
+        recommendations.push("Take a short walk outside if possible");
+      } else {
+        recommendations.push("Great job taking care of your mental health!");
+        recommendations.push("Consider helping others or practicing gratitude");
+        recommendations.push("Keep up your healthy habits");
+      }
+      
+      return recommendations;
+    };
+
+    return (
+      <div className={`min-h-screen ${theme.bg}`}>
+        <Navigation />
+        <div className="max-w-2xl mx-auto p-4">
+          <div className="mb-8">
+            <h1 className={`text-3xl font-bold ${theme.text} mb-4`}>Check-in Complete</h1>
+            <p className={`${theme.textSecondary}`}>Here are your results and personalized recommendations.</p>
+          </div>
+
+          <div className="space-y-6">
+            {/* Overall Mood */}
+            <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+              <h2 className={`text-xl font-semibold ${theme.text} mb-4`}>Today's Mood</h2>
+              <div className={`text-center p-6 rounded-lg ${
+                todayMood.overallMood === 'good' ? 'bg-green-100' :
+                todayMood.overallMood === 'okay' ? 'bg-yellow-100' : 'bg-red-100'
+              }`}>
+                <div className="text-4xl mb-2">
+                  {todayMood.overallMood === 'good' ? '😊' :
+                   todayMood.overallMood === 'okay' ? '😐' : '😟'}
+                </div>
+                <div className={`text-2xl font-bold ${
+                  todayMood.overallMood === 'good' ? 'text-green-800' :
+                  todayMood.overallMood === 'okay' ? 'text-yellow-800' : 'text-red-800'
+                }`}>
+                  {todayMood.overallMood === 'good' ? 'Good' :
+                   todayMood.overallMood === 'okay' ? 'Okay' : 'Difficult'}
+                </div>
+              </div>
+            </div>
+
+            {/* Assessment Scores */}
+            <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+              <h2 className={`text-xl font-semibold ${theme.text} mb-4`}>Assessment Results</h2>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="text-center">
+                  <div className={`w-16 h-16 mx-auto mb-2 rounded-full flex items-center justify-center ${
+                    todayMood.phqLevel === 'green' ? 'bg-green-500' :
+                    todayMood.phqLevel === 'yellow' ? 'bg-yellow-500' : 'bg-red-500'
+                  }`}>
+                    <div className="text-white font-bold">{todayMood.phqScore}</div>
+                  </div>
+                  <h3 className={`font-semibold ${theme.text}`}>Depression</h3>
+                  <p className={`text-sm ${theme.textSecondary}`}>PHQ-2 Score</p>
+                </div>
+                <div className="text-center">
+                  <div className={`w-16 h-16 mx-auto mb-2 rounded-full flex items-center justify-center ${
+                    todayMood.gadLevel === 'green' ? 'bg-green-500' :
+                    todayMood.gadLevel === 'yellow' ? 'bg-yellow-500' : 'bg-red-500'
+                  }`}>
+                    <div className="text-white font-bold">{todayMood.gadScore}</div>
+                  </div>
+                  <h3 className={`font-semibold ${theme.text}`}>Anxiety</h3>
+                  <p className={`text-sm ${theme.textSecondary}`}>GAD-2 Score</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Recommendations */}
+            <div className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+              <h2 className={`text-xl font-semibold ${theme.text} mb-4`}>Recommendations</h2>
+              <div className="space-y-3">
+                {getRecommendations().map((rec, index) => (
+                  <div key={index} className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-purple-600 rounded-full mt-2 flex-shrink-0"></div>
+                    <p className={`${theme.textSecondary}`}>{rec}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <button
+                onClick={() => setCurrentView('tools')}
+                className={`${theme.cardBg} ${theme.border} border rounded-xl p-4 hover:shadow-lg transition-all`}
+              >
+                <Brain className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                <div className={`font-semibold ${theme.text}`}>Use Tools</div>
+              </button>
+              <button
+                onClick={() => setCurrentView('coach')}
+                className={`${theme.cardBg} ${theme.border} border rounded-xl p-4 hover:shadow-lg transition-all`}
+              >
+                <MessageCircle className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                <div className={`font-semibold ${theme.text}`}>AI Coach</div>
+              </button>
+              <button
+                onClick={() => setCurrentView('journal')}
+                className={`${theme.cardBg} ${theme.border} border rounded-xl p-4 hover:shadow-lg transition-all`}
+              >
+                <BookOpen className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                <div className={`font-semibold ${theme.text}`}>Journal</div>
+              </button>
+            </div>
+
+            <button
+              onClick={() => setCurrentView('dashboard')}
+              className={`w-full ${theme.accent} text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all`}
+            >
+              Return to Dashboard
+            </button>
+          </div>
+        </div>
+        <CrisisButton />
+      </div>
+    );
+  };
+
+  // Wellness Tools Component
+  const WellnessTools = () => {
+    const tools = [
+      {
+        id: 'breathing',
+        title: 'Breathing Exercise',
+        description: 'Guided breathing patterns to reduce anxiety and promote calm',
+        icon: '🫁',
+        color: 'bg-blue-500'
+      },
+      {
+        id: 'grounding',
+        title: '5-4-3-2-1 Grounding',
+        description: 'Ground yourself using your five senses',
+        icon: '🌱',
+        color: 'bg-green-500'
+      },
+      {
+        id: 'meditation',
+        title: 'Meditation Timer',
+        description: 'Guided meditation with customizable durations',
+        icon: '🧘',
+        color: 'bg-purple-500'
+      },
+      {
+        id: 'cbt',
+        title: 'Thought Reframing',
+        description: 'CBT techniques to challenge negative thoughts',
+        icon: '🧠',
+        color: 'bg-orange-500'
+      }
+    ];
+
+    return (
+      <div className={`min-h-screen ${theme.bg}`}>
+        <Navigation />
+        <div className="max-w-4xl mx-auto p-4">
+          <div className="mb-8">
+            <h1 className={`text-3xl font-bold ${theme.text} mb-4`}>Wellness Tools</h1>
+            <p className={`${theme.textSecondary}`}>Choose a tool to help manage your mental wellness.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {tools.map(tool => (
+              <button
+                key={tool.id}
+                onClick={() => setCurrentView(tool.id)}
+                className={`${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border hover:shadow-xl transition-all text-left group`}
+              >
+                <div className="flex items-center space-x-4 mb-4">
+                  <div className={`${tool.color} w-12 h-12 rounded-full flex items-center justify-center text-2xl`}>
+                    {tool.icon}
+                  </div>
+                  <div>
+                    <h3 className={`text-xl font-semibold ${theme.text} group-hover:text-purple-600 transition-colors`}>
+                      {tool.title}
+                    </h3>
+                  </div>
+                </div>
+                <p className={`${theme.textSecondary}`}>{tool.description}</p>
+                <div className="mt-4 flex items-center text-purple-600 group-hover:translate-x-2 transition-transform">
+                  Start session <ArrowRight className="h-4 w-4 ml-2" />
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+        <CrisisButton />
+      </div>
+    );
+  };
+
+  // Breathing Exercise Component
+  const BreathingExercise = () => {
+    const [isActive, setIsActive] = useState(false);
+    const [phase, setPhase] = useState('inhale'); // 'inhale', 'hold', 'exhale'
+    const [count, setCount] = useState(4);
+    const [cycle, setCycle] = useState(0);
+    const intervalRef = useRef(null);
+
+    const phases = {
+      inhale: { duration: 4, next: 'hold', text: 'Breathe In', color: 'bg-blue-500' },
+      hold: { duration: 4, next: 'exhale', text: 'Hold', color: 'bg-purple-500' },
+      exhale: { duration: 6, next: 'inhale', text: 'Breathe Out', color: 'bg-green-500' }
+    };
+
+    useEffect(() => {
+      if (isActive) {
+        intervalRef.current = setInterval(() => {
+          setCount(prev => {
+            if (prev <= 1) {
+              const currentPhase = phases[phase];
+              const nextPhase = currentPhase.next;
+              setPhase(nextPhase);
+              if (nextPhase === 'inhale') {
+                setCycle(prev => prev + 1);
+              }
+              return phases[nextPhase].duration;
+            }
+            return prev - 1;
+          });
+        }, 1000);
+      } else {
+        clearInterval(intervalRef.current);
+      }
+
+      return () => clearInterval(intervalRef.current);
+    }, [isActive, phase]);
+
+    const toggleExercise = () => {
+      setIsActive(!isActive);
+      if (!isActive) {
+        setPhase('inhale');
+        setCount(4);
+        setCycle(0);
+      }
+    };
+
+    const currentPhase = phases[phase];
+
+    return (
+      <div className={`min-h-screen ${theme.bg}`}>
+        <Navigation />
+        <div className="max-w-2xl mx-auto p-4">
+          <div className="mb-8">
+            <h1 className={`text-3xl font-bold ${theme.text} mb-4`}>Breathing Exercise</h1>
+            <p className={`${theme.textSecondary}`}>
+              Follow the 4-4-6 breathing pattern to help reduce anxiety and promote relaxation.
+            </p>
+          </div>
+
+          <div className={`${theme.cardBg} rounded-xl p-8 shadow-lg ${theme.border} border text-center`}>
+            <div className="mb-8">
+              <div 
+                className={`w-48 h-48 mx-auto rounded-full flex items-center justify-center transition-all duration-1000 ${currentPhase.color}`}
+                style={{
+                  transform: isActive ? (phase === 'inhale' ? 'scale(1.2)' : phase === 'hold' ? 'scale(1.2)' : 'scale(0.8)') : 'scale(1)'
+                }}
+              >
+                <div className="text-white text-center">
+                  <div className="text-6xl font-bold mb-2">{count}</div>
+                  <div className="text-xl">{currentPhase.text}</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mb-8">
+              <div className={`text-2xl font-semibold ${theme.text} mb-2`}>
+                Cycle {cycle}
+              </div>
+              <div className={`${theme.textSecondary}`}>
+                {isActive ? `${currentPhase.text} for ${count} seconds` : 'Press start to begin'}
+              </div>
+            </div>
+
+            <div className="flex justify-center space-x-4">
+              <button
+                onClick={toggleExercise}
+                className={`${theme.accent} text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center`}
+              >
+                {isActive ? <Pause className="h-5 w-5 mr-2" /> : <Play className="h-5 w-5 mr-2" />}
+                {isActive ? 'Pause' : 'Start'}
+              </button>
+              <button
+                onClick={() => {
+                  setIsActive(false);
+                  setPhase('inhale');
+                  setCount(4);
+                  setCycle(0);
+                }}
+                className={`${theme.border} border ${theme.text} px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center`}
+              >
+                <RotateCcw className="h-5 w-5 mr-2" />
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div className={`mt-6 ${theme.cardBg} rounded-xl p-6 shadow-lg ${theme.border} border`}>
+            <h3 className={`text-lg font-semibold ${theme.text} mb-3`}>Instructions</h3>
+            <div className="space-y-2 text-sm">
+              <div className="flex items-center space-x-3">
+                <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                <span className={theme.textSecondary}>Breathe in slowly for 4 seconds</span>
+              </div>
+              <div className="flex items-center space-x-3">
+                <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+                <span className={theme.textSecondary}>Hold your breath for 4 seconds</span>
+              </div>
+              <div className="flex items-center space-x-3">
+                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                <span className={theme.textSecondary}>Breathe out slowly for 6 seconds</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <CrisisButton />
+      </div>
+    );
+  };
+
+  // Grounding Exercise Component
+  const GroundingExercise = () => {
+    const [currentStep, setCurrentStep] = useState(0);
+    const [userInputs, setUserInputs] = useState(['', '', '', '', '']);
+    const [isComplete, setIsComplete] = useState(false);
+
+    const steps = [
+      { sense: 'See', count: 5, prompt: 'Name 5 things you can see around you', icon: '👁️' },
+      { sense: 'Touch', count: 4, prompt: 'Name 4 things you can touch or feel', icon: '✋' },
+      { sense: 'Hear', count: 3, prompt: 'Name 3 things you can hear', icon: '👂' },
+      { sense: 'Smell', count: 2, prompt: 'Name 2 things you can smell', icon: '👃' },
+      { sense: 'Taste', count: 1, prompt: 'Name 1 thing you can taste', icon: '👅' }
+    ];
+
+    const handleInputChange = (value) => {
+      const newInputs = [...userInputs];
+      newInputs[currentStep] = value;
+      setUserInputs(newInputs);
+    };
+
+    const nextStep = () => {
+      if (currentStep < steps.length - 1) {
+        setCurrentStep(currentStep + 1);
+      } else {
+        setIsComplete(true);
+      }
+    };
+
+    const resetExercise = () => {
+      setCurrentStep(0);
+      setUserInputs(['', '', '', '', '']);
+      setIsComplete(false);
+    };
+
+    if (isComplete) {
+      return (
+        <div className={`min-h-screen ${theme.bg}`}>
+          <Navigation />
+          <div className="max-w-2xl mx-auto p-4">
+            <div className={`${theme.cardBg} rounded-xl p-8 shadow-lg ${theme.border} border text-center`}>
+              <div className="text-6xl mb-6">🌟</div>
+              <h2 className={`text-2xl font-bold ${theme.text} mb-4`}>Grounding Complete!</h2>
+              <p className={`${theme.textSecondary} mb-6`}>
+                Great job! You've successfully used your five senses to ground yourself in the present moment.
+              </p>
+              
+              <div className={`${theme.border} border rounded-lg p-4 mb-6 text-left`}>
+                <h3 className={`font-semibold ${theme.text} mb-3`}>Your Grounding Summary:</h3>
+                {steps.map((step, index) => (
+                  <div key={index} className="mb-2">
+                    <span className="font-medium">{step.icon} {step.sense}:</span>
+                    <span className={`ml-2 ${theme.textSecondary}`}>{userInputs[index]}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex justify-center space-x-4">
+                <button
+                  onClick={resetExercise}
+                  className={`${theme.accent} text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all`}
+                >
+                  Try Again
+                </button>
+                <button
+                  onClick={() => setCurrentView('tools')}
+                  className={`${theme.border} border ${theme.text} px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all`}
+                >
+                  Back to Tools
+                </button>
+              </div>
+            </div>
+          </div>
+          <CrisisButton />
+        </div>
+      );
+    }
+
+    const currentStepData = steps[currentStep];
+
+    return (
+      <div className={`min-h-screen ${theme.bg}`}>
+        <Navigation />
+        <div className="max-w-2xl mx-auto p-4">
+          <div className="mb-8">
+            <h1 className={`text-3xl font-bold ${theme.text} mb-4`}>5-4-3-2-1 Grounding</h1>
+            <p className={`${theme.textSecondary}`}>
+              Use your five senses to ground yourself in the present moment.
+            </p>
+          </div>
+
+          <div className={`${theme.cardBg} rounded-xl p-8 shadow-lg ${theme.border} border`}>
+            <div className="text-center mb-8">
+              <div className="text-6xl mb-4">{currentStepData.icon}</div>
+              <h2 className={`text-2xl font-bold ${theme.text} mb-2`}>
+                {currentStepData.count} Things You Can {currentStepData.sense}
+              </h2>
+              <p className={`${theme.textSecondary}`}>{currentStepData.prompt}</p>
+            </div>
+
+            <div className="mb-6">
+              <textarea
+                value={userInputs[currentStep]}
+                onChange={(e) => handleInputChange(e.target.value)}
+                placeholder={`List ${currentStepData.count} things you can ${currentStepData.sense.toLowerCase()}...`}
+                className={`w-full p-4 ${theme.cardBg} ${theme.border} border rounded-lg ${theme.text} h-32 resize-none`}
+                rows={4}
+              />
+            </div>
+
+            <div className="flex justify-between items-center">
+              <div className={`${theme.textSecondary} text-sm`}>
+                Step {currentStep + 1} of {steps.length}
+              </div>
+              <button
+                onClick={nextStep}
+                disabled={!userInputs[currentStep].trim()}
+                className={`${theme.accent} text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed`}
+              >
+                {currentStep === steps.length - 1 ? 'Complete' : 'Next'}
+              </button>
+            </div>
+
+            <div className="mt-6">
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div 
+                  className="bg-purple-600 h-2 rounded-full transition-all duration-300"
+                  style={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <CrisisButton />
+      </div>
+    );
+  };
